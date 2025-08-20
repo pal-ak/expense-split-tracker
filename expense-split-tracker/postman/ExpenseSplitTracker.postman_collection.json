@@ -7,30 +7,39 @@
   },
   "item": [
     {
-      "name": "Create User - Alice",
+      "name": "Create User - Palak",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "url": { "raw": "http://localhost:8080/api/v1/users", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "users"] },
-        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\"\n}" }
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Palak\",\n  \"email\": \"palak@example.com\"\n}" }
       }
     },
     {
-      "name": "Create User - Bob",
+      "name": "Create User - Prisha",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "url": { "raw": "http://localhost:8080/api/v1/users" },
-        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bob\",\n  \"email\": \"bob@example.com\"\n}" }
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Prisha\",\n  \"email\": \"prisha@example.com\"\n}" }
       }
     },
     {
-      "name": "Create Group - Trip to Goa",
+      "name": "Create User - Diksha",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/users" },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Diksha\",\n  \"email\": \"diksha@example.com\"\n}" }
+      }
+    },
+    {
+      "name": "Create Group - Trip to Pune",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "url": { "raw": "http://localhost:8080/api/v1/groups" },
-        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Trip to Goa\",\n  \"baseCurrency\": \"INR\"\n}" }
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Trip to Pune\",\n  \"baseCurrency\": \"INR\"\n}" }
       }
     },
     {
@@ -40,6 +49,15 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "url": { "raw": "http://localhost:8080/api/v1/groups/1/members" },
         "body": { "mode": "raw", "raw": "{\n  \"userId\": 1\n}" }
+      }
+    },
+    {
+      "name": "Add Member to Group",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/groups/1/members" },
+        "body": { "mode": "raw", "raw": "{\n  \"userId\": 2\n}" }
       }
     },
     {
@@ -65,6 +83,13 @@
         "header": [{ "key": "Content-Type", "value": "application/json" }],
         "url": { "raw": "http://localhost:8080/api/v1/groups/1/settlements" },
         "body": { "mode": "raw", "raw": "{\n  \"fromUserId\": 2,\n  \"toUserId\": 1,\n  \"amount\": 500,\n  \"currency\": \"INR\"\n}" }
+      }
+    },
+    {
+      "name": "View Balances",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8080/api/v1/groups/1/balances" }
       }
     }
   ]
