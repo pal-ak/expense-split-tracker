@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Expense Split Tracker",
+    "_postman_id": "abc123",
+    "description": "Demo flow for Expense Split Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User - Alice",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/users", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "users"] },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\"\n}" }
+      }
+    },
+    {
+      "name": "Create User - Bob",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/users" },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bob\",\n  \"email\": \"bob@example.com\"\n}" }
+      }
+    },
+    {
+      "name": "Create Group - Trip to Goa",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/groups" },
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Trip to Goa\",\n  \"baseCurrency\": \"INR\"\n}" }
+      }
+    },
+    {
+      "name": "Add Member to Group",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/groups/1/members" },
+        "body": { "mode": "raw", "raw": "{\n  \"userId\": 1\n}" }
+      }
+    },
+    {
+      "name": "Add Expense - Equal Split",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/groups/1/expenses" },
+        "body": { "mode": "raw", "raw": "{\n  \"payerId\": 1,\n  \"amount\": 3000,\n  \"currency\": \"INR\",\n  \"splitType\": \"EQUAL\",\n  \"description\": \"Hotel Booking\"\n}" }
+      }
+    },
+    {
+      "name": "View Balances",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://localhost:8080/api/v1/groups/1/balances" }
+      }
+    },
+    {
+      "name": "Add Settlement",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:8080/api/v1/groups/1/settlements" },
+        "body": { "mode": "raw", "raw": "{\n  \"fromUserId\": 2,\n  \"toUserId\": 1,\n  \"amount\": 500,\n  \"currency\": \"INR\"\n}" }
+      }
+    }
+  ]
+}
